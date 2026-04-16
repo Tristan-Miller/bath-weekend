@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bath Weekend · 17–19 April</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Vol. I · No. 01</span>
+      <span>A Field Guide</span>
+      <span>Issued 16 April 2026</span>
+    </div>
+    <h1 class="title"><em>Bath</em><br>weekend.</h1>
+    <p class="subtitle">Three days in Somerset — coffee, charity shops, a hill walk, a run to Saltford, and a Sunday roast before the train home. A brief guide for the party of friends at 6 Western Terrace, BA2 3FQ.</p>
+    <div class="masthead-meta">
+      <div class="meta-item">
+        <span class="label">Arrival</span>
+        <span class="value">Fri 14:44</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Base</span>
+        <span class="value">6 Western Terrace</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Weather</span>
+        <span class="value">12–14°C, mostly dry</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Sundown</span>
+        <span class="value">c. 20:15</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#map-section">Map</a>
+      <a href="#friday">Friday</a>
+      <a href="#saturday">Saturday</a>
+      <a href="#sunday">Sunday</a>
+      <a href="#calls">Calls to Make</a>
+      <a href="#flags">Worth Flagging</a>
+      <a href="#packing">Packing</a>
+    </div>
+  </nav>
+
+  <!-- Map -->
+  <section class="spread" id="map-section">
+    <div class="section-label">The Territory</div>
+    <h2 class="section-title">Every stop, <em>pinned.</em></h2>
+    <p class="section-intro">Tap any pin for the when and the why. The numbered order runs chronologically through the weekend — Friday in red, Saturday in olive, Sunday in green.</p>
+    <div id="map"></div>
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-dot d-friday"></span>Friday</div>
+      <div class="legend-item"><span class="legend-dot d-saturday"></span>Saturday</div>
+      <div class="legend-item"><span class="legend-dot d-sunday"></span>Sunday</div>
+    </div>
+  </section>
+
+  <!-- Friday -->
+  <section class="spread" id="friday">
+    <div class="section-label">Day One</div>
+    <h2 class="section-title">Friday — <em>arrive, settle, eat pie.</em></h2>
+    <p class="section-intro">Drop bags at the house, an afternoon stroll through Georgian Bath at its best light, and dinner at The Raven. Pack a waterproof — the afternoon carries a 35% chance of showers.</p>
+
+    <div class="day">
+      <div class="day-header">
+        <div class="day-number">01</div>
+        <span class="day-name">Friday</span>
+        <div class="day-date">17 April</div>
+        <div class="day-weather">
+          <span class="temp">14°C</span>
+          <span class="cond">Showers likely</span>
+        </div>
+      </div>
+      <div class="stops" id="stops-fri"></div>
+    </div>
+  </section>
+
+  <!-- Saturday -->
+  <section class="spread" id="saturday">
+    <div class="section-label">Day Two</div>
+    <h2 class="section-title">Saturday — <em>the long day.</em></h2>
+    <p class="section-intro">Early station pickup, speciality coffee and pastries, then charity shops along Walcot Street, independent bookshops, the main sights, a walk-in pasta lunch, and a skyline walk up to Sham Castle before an evening at the pub — or pizza and a film at the house.</p>
+
+    <div class="day">
+      <div class="day-header">
+        <div class="day-number">02</div>
+        <span class="day-name">Saturday</span>
+        <div class="day-date">18 April</div>
+        <div class="day-weather">
+          <span class="temp">14°C</span>
+          <span class="cond">Mostly dry</span>
+        </div>
+      </div>
+      <div class="stops" id="stops-sat"></div>
+    </div>
+  </section>
+
+  <!-- Sunday -->
+  <section class="spread" id="sunday">
+    <div class="section-label">Day Three</div>
+    <h2 class="section-title">Sunday — <em>run, roast, home.</em></h2>
+    <p class="section-intro">Strip the king beds first thing and put the wash on. The group splits — runners out to Saltford and back, spa-goers to Thermae's rooftop pool — before meeting for Sunday roast at 14:00. Arsenal kick off away at Man City at 16:30 if anyone wants to stay for it.</p>
+
+    <div class="day">
+      <div class="day-header">
+        <div class="day-number">03</div>
+        <span class="day-name">Sunday</span>
+        <div class="day-date">19 April</div>
+        <div class="day-weather">
+          <span class="temp">14°C</span>
+          <span class="cond">Clear & dry</span>
+        </div>
+      </div>
+      <div class="stops" id="stops-sun"></div>
+    </div>
+  </section>
+
+  <!-- Calls to make -->
+  <section class="spread" id="calls">
+    <div class="section-label">Admin</div>
+    <h2 class="section-title">Calls to make <em>ahead.</em></h2>
+    <p class="section-intro">Four quick jobs before the weekend — none takes more than five minutes, all save pain on the day.</p>
+
+    <div class="calls">
+      <div class="call">
+        <span class="call-tag">Book · Friday</span>
+        <h3 class="call-title">The Raven</h3>
+        <p class="call-body">Ring <strong>+44 1225 425045</strong>. Friday evenings fill fast, and their food service is upstairs only — you'll want a table secured before you arrive.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">Book · Sunday AM</span>
+        <h3 class="call-title">Thermae Bath Spa</h3>
+        <p class="call-body">Weekend slots sell out online. <strong>~£47 for 2 hours.</strong> Only relevant if anyone in the non-running camp wants to go — book at thermaebathspa.com.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">Confirm · Sunday PM</span>
+        <h3 class="call-title">Marlborough Tavern</h3>
+        <p class="call-body">You've got 14:00 booked — worth a quick confirmation call the day before. Beef and chicken roasts both highly rated; the sticky toffee is the finisher.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">No booking</span>
+        <h3 class="call-title">Solina Pasta</h3>
+        <p class="call-body"><strong>Walk-ins only.</strong> Arrive just before 13:00 Saturday or you'll queue. Shellfish bisque pasta is the signature. Expect ~75 min including wait.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flags -->
+  <section class="spread" id="flags">
+    <div class="section-label">Gotchas</div>
+    <h2 class="section-title">Two things <em>worth flagging.</em></h2>
+    <p class="section-intro">Neither is a problem if you plan for it. Both will be if you don't.</p>
+
+    <div class="flag">
+      <h3 class="flag-title">The Raven's food is upstairs only</h3>
+      <p class="flag-body">Ground floor is drinking-only. For Saturday night, if you want <strong>pub + cards + food</strong>, go straight upstairs and grab a table by 19:30. If you only want pints and cards, the ground-floor booths are ideal. Alternative card-friendly pubs nearby:</p>
+      <ul class="flag-body">
+        <li><strong>The Old Green Tree</strong> — tiny, traditional, no music, no kids. Perfect for cards.</li>
+        <li><strong>The Bell Inn, Walcot Street</strong> — livelier, shows football (see below).</li>
+      </ul>
+    </div>
+
+    <div class="flag">
+      <h3 class="flag-title">Arsenal @ Man City, 16:30 Sunday, Sky Sports</h3>
+      <p class="flag-body">The Marlborough is a gastropub and almost certainly won't show it. Two options:</p>
+      <ul class="flag-body">
+        <li><strong>Watch it:</strong> finish roast, head into town ~16:15 for a Sky pub — The Bell on Walcot, The Huntsman by the Abbey, or The Pig & Fiddle. Full time ~18:20, then grab a 19:04 or 19:34 train.</li>
+        <li><strong>Skip it:</strong> catch an earlier train. Sunday off-peak runs roughly every half-hour to Paddington, ~1h 20m. Last train c. 23:05.</li>
+      </ul>
+    </div>
+
+    <div class="flag">
+      <h3 class="flag-title">Colonna's pastries are thin — Bertinet is 90 seconds away</h3>
+      <p class="flag-body">Colonna & Smalls is a coffee-first spot; they do a few pastries but it's not the point. <strong>Bertinet Bakery on New Bond Street Place</strong> does genuinely excellent viennoiserie. Grab pastries there, take them to Colonna, pair with a flat white.</p>
+    </div>
+  </section>
+
+  <!-- Skyline detail -->
+  <section class="spread" id="skyline">
+    <div class="section-label">Detail</div>
+    <h2 class="section-title">The Skyline Walk — <em>the short version.</em></h2>
+    <p class="section-intro">You don't need the full 6 miles. Here's a 45–60 minute route that keeps the best views.</p>
+    <div class="calls">
+      <div class="call">
+        <span class="call-tag">01 · Get there</span>
+        <h3 class="call-title">U1 from North Parade</h3>
+        <p class="call-body">Catch the U1 bus. The 13, 19, 20 and 271 also stop nearby. Get off at the <strong>National Trust bus stop on Bathwick Hill, opposite Cleveland Walk</strong> — that's the official trailhead.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">02 · Direction</span>
+        <h3 class="call-title">Walk clockwise</h3>
+        <p class="call-body">The National Trust is explicit about this — clockwise puts the panoramic descent back into Bath at the <strong>end</strong> of the walk, which is when you want it.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">03 · Short loop</span>
+        <h3 class="call-title">Up past Sham Castle</h3>
+        <p class="call-body">Follow yellow Skyline arrows up through the woods to Sham Castle (the folly with the arches). Loop through Bathwick Fields and descend on foot. <strong>~55 minutes, all the best views.</strong></p>
+      </div>
+      <div class="call">
+        <span class="call-tag">04 · Underfoot</span>
+        <h3 class="call-title">Trainers, not white shoes</h3>
+        <p class="call-body">Some sections are uneven and likely muddy after Friday's rain. Grip matters. Carry water — no refreshments on the short loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packing -->
+  <section class="spread" id="packing">
+    <div class="section-label">The Kit</div>
+    <h2 class="section-title">Packing — <em>tap to tick off.</em></h2>
+    <p class="section-intro">Essentials for the weekend, plus specialty kit for the runners, spa-goers, and pub-card-players. Checks save to your device.</p>
+
+    <div class="packing">
+      <div class="pack-group">
+        <h3>Essentials <em>everyone</em></h3>
+        <ul class="pack-list" data-group="essentials">
+          <li><span class="check"></span>Waterproof jacket</li>
+          <li><span class="check"></span>Warm layer — fleece or light puffer</li>
+          <li><span class="check"></span>Trainers with grip (Skyline walk)</li>
+          <li><span class="check"></span>Second pair of shoes for evenings</li>
+          <li><span class="check"></span>Small daypack</li>
+          <li><span class="check"></span>Reusable water bottle</li>
+          <li><span class="check"></span>Phone charger + power bank</li>
+          <li><span class="check"></span>Cash and card</li>
+        </ul>
+      </div>
+
+      <div class="pack-group">
+        <h3>Spa crew <em>Sunday AM</em></h3>
+        <ul class="pack-list" data-group="spa">
+          <li><span class="check"></span>Swimwear (essential — not provided)</li>
+          <li><span class="check"></span>Flip-flops or own slippers</li>
+          <li><span class="check"></span>Hair tie or swim cap</li>
+          <li><span class="check"></span>£47 cash/card for entry</li>
+        </ul>
+      </div>
+
+      <div class="pack-group">
+        <h3>Runners <em>Sunday AM</em></h3>
+        <ul class="pack-list" data-group="run">
+          <li><span class="check"></span>Running kit + second pair of socks</li>
+          <li><span class="check"></span>Road/light trail shoes</li>
+          <li><span class="check"></span>Gels or fuel for 18 km</li>
+          <li><span class="check"></span>Hydration (Saltford's Bird In Hand = turnaround)</li>
+          <li><span class="check"></span>Change of clothes for roast at 14:00</li>
+        </ul>
+      </div>
+
+      <div class="pack-group">
+        <h3>Optional <em>but nice</em></h3>
+        <ul class="pack-list" data-group="nice">
+          <li><span class="check"></span>Deck of cards for pub night</li>
+          <li><span class="check"></span>A book (you're visiting two of the UK's best bookshops)</li>
+          <li><span class="check"></span>Tote bag for book/charity hauls</li>
+          <li><span class="check"></span>Cash for smaller charity shops</li>
+          <li><span class="check"></span>Camera — Royal Crescent at golden hour</li>
+        </ul>
+      </div>
+
+      <div class="pack-group">
+        <h3>House jobs <em>don't forget</em></h3>
+        <ul class="pack-list" data-group="house">
+          <li><span class="check"></span>Strip both king beds Sunday AM</li>
+          <li><span class="check"></span>Put sheets in wash before runners leave</li>
+          <li><span class="check"></span>Leave kids' rooms as-is</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mark">Fin.</span>
+    Bath · 17–19 April 2026 · 6 Western Terrace · Safe travels
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="data/stops.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
