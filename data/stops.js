@@ -74,7 +74,15 @@ window.STOPS = [
     link: 'https://colonnacoffee.com/pages/colonna-smalls-bath',
   },
   {
-    day: 'sat', n: 7, time: '11:00',
+    day: 'sat', n: 7, time: '10:40',
+    name: '6 Western Terrace',
+    sub: 'Drop bags, 15 min',
+    note: 'Walk new arrivals up to the house, drop bags, quick look around — then back into town.',
+    lat: 51.3827445, lng: -2.372941,
+    link: null,
+  },
+  {
+    day: 'sat', n: 8, time: '11:00',
     name: 'Walcot Street',
     sub: 'Charity shops, 45 min',
     note: "Bath's bohemian strip. Julian House (huge book section over two floors), Save The Children, plus vintage/antique shops.",
@@ -82,7 +90,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sat', n: 8, time: '11:50',
+    day: 'sat', n: 9, time: '11:50',
     name: "Mr B's Emporium of Reading Delights",
     sub: 'Bookshop, 30 min',
     note: 'The independent bookshop everyone raves about — cosy, beautifully curated, staff actually read.',
@@ -90,7 +98,7 @@ window.STOPS = [
     link: 'http://www.mrbsemporium.com/',
   },
   {
-    day: 'sat', n: 9, time: '12:30',
+    day: 'sat', n: 10, time: '12:30',
     name: 'Bath Abbey & Roman Baths',
     sub: 'Main sights (exterior)',
     note: 'Tick off the main sights — Abbey, Pump Room, Roman Baths entrance, Pulteney Bridge round the corner.',
@@ -98,7 +106,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sat', n: 10, time: '13:00',
+    day: 'sat', n: 11, time: '13:00',
     name: 'Solina Pasta',
     sub: 'Lunch, walk-ins only',
     note: 'Arrive ~13:00 before it fills. Shellfish bisque pasta and tiramisu are the standouts.',
@@ -106,7 +114,7 @@ window.STOPS = [
     link: 'https://www.solinapasta.com/',
   },
   {
-    day: 'sat', n: 11, time: '14:20',
+    day: 'sat', n: 12, time: '14:20',
     name: 'Topping & Company',
     sub: 'Bookshop, 25 min',
     note: 'Grand, library-ladder bookshop right by the Abbey. Free tea/coffee while you browse.',
@@ -114,7 +122,7 @@ window.STOPS = [
     link: 'https://www.toppingbooks.co.uk/',
   },
   {
-    day: 'sat', n: 12, time: '14:50',
+    day: 'sat', n: 13, time: '14:50',
     name: 'Swoon Gelato',
     sub: 'Takeaway cones',
     note: 'Eat as you walk to North Parade for the bus.',
@@ -122,7 +130,7 @@ window.STOPS = [
     link: 'http://www.swoononaspoon.co.uk/',
   },
   {
-    day: 'sat', n: 13, time: '15:10',
+    day: 'sat', n: 14, time: '15:10',
     name: 'U1 Bus → Bathwick Hill',
     sub: 'From North Parade',
     note: "Get off at the Cleveland Walk / National Trust stop — that's the trailhead.",
@@ -130,7 +138,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sat', n: 14, time: '15:25',
+    day: 'sat', n: 15, time: '15:25',
     name: 'Bath Skyline Walk',
     sub: 'Start: Cleveland Walk, ~60 min',
     note: 'Walk clockwise up to Sham Castle, loop through Bathwick Fields, descend on foot for the panorama. Sturdy shoes — mud likely.',
@@ -138,7 +146,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sat', n: 15, time: '17:00',
+    day: 'sat', n: 16, time: '17:00',
     name: 'Back at the house',
     sub: 'Shower, chill, ~2hr',
     note: 'Reset before evening.',
@@ -146,7 +154,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sat', n: 16, time: '19:30',
+    day: 'sat', n: 17, time: '19:30',
     name: 'The Raven or pizza + film',
     sub: 'Option A or B',
     note: 'Option A: The Raven — cards, pints, pies (upstairs for food). Open till midnight. Option B: Franco Manca or Dough Pizza delivery + film at home.',
@@ -158,7 +166,7 @@ window.STOPS = [
   // SUNDAY — 19 April
   // ==========================================================================
   {
-    day: 'sun', n: 17, time: '08:30',
+    day: 'sun', n: 18, time: '08:30',
     name: 'House — wash king sheets',
     sub: 'First thing',
     note: "Strip both king beds, kick the wash on before anything else. Kids' rooms left as-is.",
@@ -166,7 +174,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sun', n: 18, time: '10:00',
+    day: 'sun', n: 19, time: '10:00',
     name: 'Runners → Saltford',
     sub: '12–18 km out-and-back',
     note: 'Drop to the canal / river towpath via Bath locks, head west on the Bristol & Bath Railway Path. Flat, scenic. Newbridge = 12 km turnaround; Saltford = 18 km. At sub-5:00/km → 60–90 min.',
@@ -174,7 +182,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sun', n: 19, time: '10:00',
+    day: 'sun', n: 20, time: '10:00',
     name: 'Thermae Bath Spa',
     sub: 'Alternative — 2 hr',
     note: 'Rooftop pool with skyline views is the highlight. No phones. Book ahead — weekend slots sell out. Bring swimwear.',
@@ -182,7 +190,7 @@ window.STOPS = [
     link: 'https://www.thermaebathspa.com/',
   },
   {
-    day: 'sun', n: 20, time: '14:00',
+    day: 'sun', n: 21, time: '14:00',
     name: 'The Marlborough Tavern',
     sub: 'Sunday roast',
     note: '5 min walk from the house. Beef and chicken roasts both excellent. Sticky toffee pudding to finish.',
@@ -190,7 +198,7 @@ window.STOPS = [
     link: 'http://www.marlborough-tavern.com/',
   },
   {
-    day: 'sun', n: 21, time: '16:30',
+    day: 'sun', n: 22, time: '16:30',
     name: 'Arsenal option',
     sub: 'Man City v Arsenal, Sky Sports',
     note: "The Marlborough likely won't show it. Sky pubs in town: The Huntsman, The Bell (Walcot St), The Pig & Fiddle. Or skip and head for an earlier train.",
@@ -198,7 +206,7 @@ window.STOPS = [
     link: null,
   },
   {
-    day: 'sun', n: 22, time: '19:00',
+    day: 'sun', n: 23, time: '19:00',
     name: 'Bath Spa → Paddington',
     sub: 'Off-peak home',
     note: 'Sunday off-peak runs roughly half-hourly — typical departures xx:04 and xx:34. ~1h 20m. Last train c. 23:05.',
