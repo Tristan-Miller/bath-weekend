@@ -177,7 +177,7 @@ window.STOPS = [
     day: 'sun', n: 19, time: '10:00',
     name: 'Runners → Saltford',
     sub: '12–18 km out-and-back',
-    note: 'Drop to the canal / river towpath via Bath locks, head west on the Bristol & Bath Railway Path. Flat, scenic. Newbridge = 12 km turnaround; Saltford = 18 km. At sub-5:00/km → 60–90 min.',
+    note: 'Drop to the canal / river towpath via Bath locks, head west on the Bristol & Bath Railway Path. Flat, scenic. Newbridge = 12 km turnaround; Saltford = 18 km. At ~6:00/km → 72–108 min.',
     lat: 51.3827445, lng: -2.372941,
     link: null,
   },
