@@ -314,7 +314,7 @@ h2.section-title em {
 
 .day-header {
   position: sticky;
-  top: 80px;
+  top: 80px; /* just below the sticky nav */
   align-self: start;
 }
 
@@ -735,6 +735,258 @@ footer .mark {
 }
 
 /* ==========================================================================
+   Status banner — countdown / day-in-progress / post-trip
+   ========================================================================== */
+
+.status-banner {
+  position: relative;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.status-banner.status-pre { background: var(--ink); }
+.status-banner.status-live { background: var(--accent); }
+.status-banner.status-post {
+  background: var(--stone);
+  color: var(--muted);
+  border-bottom-color: var(--rule);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0 rgba(201, 112, 96, 0.7);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.status-banner.status-live .status-dot {
+  background: var(--cream);
+  box-shadow: 0 0 0 0 rgba(245, 240, 230, 0.7);
+}
+
+.status-banner.status-post .status-dot { display: none; }
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 112, 96, 0.7); }
+  50%      { box-shadow: 0 0 0 8px rgba(201, 112, 96, 0); }
+}
+
+
+/* ==========================================================================
+   Party — attendees grid
+   ========================================================================== */
+
+.party {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.person:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.person.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.person-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1rem;
+  flex-shrink: 0;
+  border: 2px solid var(--cream);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.person-name {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.person-name em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-left: 0.3rem;
+}
+
+.person-arrives {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+/* Highlight stops when hovering a person */
+.stop.person-highlight {
+  background: rgba(201, 112, 96, 0.06);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ==========================================================================
+   Map filter chips
+   ========================================================================== */
+
+.map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.filter-chip.active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.filter-chip.filter-route.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--cream);
+}
+
+.chip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Stop "who" chips */
+
+.stop-who {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+}
+
+.who-chip {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--cream);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* "Now" indicator — current stop during the trip */
+
+.stop.now {
+  background: linear-gradient(90deg, rgba(201, 112, 96, 0.16), transparent 65%);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.stop.now::after {
+  content: 'NOW';
+  position: absolute;
+  top: 1.2rem;
+  right: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  color: var(--cream);
+  background: var(--accent);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  animation: pulse-now 2s ease-in-out infinite;
+}
+
+@keyframes pulse-now {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+/* Legend — run route line swatch */
+
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  border-top: 2px dashed #4a6b5d;
+  border-bottom: none;
+  background: transparent;
+}
+
+.legend-route .legend-line {
+  width: 28px;
+  height: 0;
+  border-top: 2px dashed #4a6b5d;
+  background: transparent;
+}
+
+/* ==========================================================================
    Reveal animations
    ========================================================================== */
 
@@ -757,3 +1009,14 @@ footer .mark {
 h1.title { animation-delay: 0.15s; }
 .subtitle { animation-delay: 0.3s; }
 .masthead-meta { animation-delay: 0.45s; }
+
+/* Also reveal the party section members */
+.person {
+  animation: rise 0.6s ease-out backwards;
+}
+.person:nth-child(1) { animation-delay: 0.05s; }
+.person:nth-child(2) { animation-delay: 0.1s; }
+.person:nth-child(3) { animation-delay: 0.15s; }
+.person:nth-child(4) { animation-delay: 0.2s; }
+.person:nth-child(5) { animation-delay: 0.25s; }
+.person:nth-child(6) { animation-delay: 0.3s; }

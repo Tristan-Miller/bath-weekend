@@ -12,6 +12,12 @@
 </head>
 <body>
 
+<!-- Live status banner — countdown before the trip, "Day N in progress" during -->
+<div class="status-banner" id="status-banner" hidden>
+  <span class="status-dot"></span>
+  <span class="status-text"></span>
+</div>
+
 <div class="shell">
 
   <!-- Masthead -->
@@ -22,7 +28,7 @@
       <span>Issued 16 April 2026</span>
     </div>
     <h1 class="title"><em>Bath</em><br>weekend.</h1>
-    <p class="subtitle">Three days in Somerset — coffee, charity shops, a hill walk, a run to Saltford, and a Sunday roast before the train home. A brief guide for the party of friends at 6 Western Terrace, BA2 3FQ.</p>
+    <p class="subtitle">Three days in Somerset — coffee, charity shops, a hill walk, a run to Saltford, and a Sunday roast before the train home. A brief guide for the party of six at 6 Western Terrace, BA2 3FQ.</p>
     <div class="masthead-meta">
       <div class="meta-item">
         <span class="label">Arrival</span>
@@ -37,8 +43,8 @@
         <span class="value">12–14°C, mostly dry</span>
       </div>
       <div class="meta-item">
-        <span class="label">Sundown</span>
-        <span class="value">c. 20:15</span>
+        <span class="label">Party of</span>
+        <span class="value">6 (4 + 2)</span>
       </div>
     </div>
   </header>
@@ -46,26 +52,44 @@
   <!-- Nav -->
   <nav class="nav">
     <div class="nav-inner">
+      <a href="#party">The Party</a>
       <a href="#map-section">Map</a>
       <a href="#friday">Friday</a>
       <a href="#saturday">Saturday</a>
       <a href="#sunday">Sunday</a>
+      <a href="#run-detail">The Run</a>
       <a href="#calls">Calls to Make</a>
       <a href="#flags">Worth Flagging</a>
       <a href="#packing">Packing</a>
     </div>
   </nav>
 
+  <!-- The Party -->
+  <section class="spread" id="party">
+    <div class="section-label">The Cast</div>
+    <h2 class="section-title">Six friends, <em>two arrivals.</em></h2>
+    <p class="section-intro">Four land Friday on the 14:44 from Paddington. Two more join Saturday morning for coffee. Hover or tap a person to see which stops they're down for.</p>
+    <div class="party" id="party-grid"></div>
+  </section>
+
   <!-- Map -->
   <section class="spread" id="map-section">
     <div class="section-label">The Territory</div>
     <h2 class="section-title">Every stop, <em>pinned.</em></h2>
-    <p class="section-intro">Tap any pin for the when and the why. The numbered order runs chronologically through the weekend — Friday in red, Saturday in olive, Sunday in green.</p>
+    <p class="section-intro">Tap any pin for the when and the why. The numbered order runs chronologically through the weekend — Friday in red, Saturday in olive, Sunday in green. Filter by day below, or overlay the Sunday run.</p>
+    <div class="map-filters" id="map-filters" role="toolbar" aria-label="Map filters">
+      <button class="filter-chip active" data-day="all">All stops</button>
+      <button class="filter-chip" data-day="fri"><span class="chip-dot d-friday"></span>Friday</button>
+      <button class="filter-chip" data-day="sat"><span class="chip-dot d-saturday"></span>Saturday</button>
+      <button class="filter-chip" data-day="sun"><span class="chip-dot d-sunday"></span>Sunday</button>
+      <button class="filter-chip filter-route" data-toggle="route">Run route</button>
+    </div>
     <div id="map"></div>
     <div class="map-legend">
       <div class="legend-item"><span class="legend-dot d-friday"></span>Friday</div>
       <div class="legend-item"><span class="legend-dot d-saturday"></span>Saturday</div>
       <div class="legend-item"><span class="legend-dot d-sunday"></span>Sunday</div>
+      <div class="legend-item legend-route"><span class="legend-line"></span>Run route (18 km)</div>
     </div>
   </section>
 
@@ -175,18 +199,55 @@
     </div>
 
     <div class="flag">
-      <h3 class="flag-title">Arsenal @ Man City, 16:30 Sunday, Sky Sports</h3>
-      <p class="flag-body">The Marlborough is a gastropub and almost certainly won't show it. Two options:</p>
+      <h3 class="flag-title">Arsenal @ Man City, 16:30 Sunday — book Ludo</h3>
+      <p class="flag-body">The Marlborough is a gastropub and almost certainly won't show it. Best sports-bar pick in Bath:</p>
       <ul class="flag-body">
-        <li><strong>Watch it:</strong> finish roast, head into town ~16:15 for a Sky pub — The Bell on Walcot, The Huntsman by the Abbey, or The Pig & Fiddle. Full time ~18:20, then grab a 19:04 or 19:34 train.</li>
-        <li><strong>Skip it:</strong> catch an earlier train. Sunday off-peak runs roughly every half-hour to Paddington, ~1h 20m. Last train c. 23:05.</li>
+        <li><strong>Ludo Sports Bar & Kitchen</strong> — 9 Brunel Square, right by the station. 30+ HD screens. <strong>Ring to book a table</strong> — football Sundays go fast.</li>
+        <li><strong>The Bell (Walcot St)</strong> — has a tiny TV (as of a few years back). Skip unless Ludo is fully booked.</li>
+        <li><strong>Skip it:</strong> catch an earlier train. Sunday off-peak runs ~every half-hour, ~1h 20m. Last train c. 23:05.</li>
       </ul>
+      <p class="flag-body"><strong>Logistics:</strong> full time ~18:20, Ludo is 60 seconds to the platform — 19:04 or 19:34 train is easy.</p>
     </div>
 
     <div class="flag">
-      <h3 class="flag-title">Colonna's pastries are thin — Bertinet is 90 seconds away</h3>
-      <p class="flag-body">Colonna & Smalls is a coffee-first spot; they do a few pastries but it's not the point. <strong>Bertinet Bakery on New Bond Street Place</strong> does genuinely excellent viennoiserie. Grab pastries there, take them to Colonna, pair with a flat white.</p>
+      <h3 class="flag-title">Pastries: Bertinet is superior, Landrace is the bougie pick</h3>
+      <p class="flag-body">Colonna & Smalls is a coffee-first spot; their own pastries are thin. Two much better options:</p>
+      <ul class="flag-body">
+        <li><strong>Bertinet Bakery, New Bond St Place</strong> — 90 sec from Colonna. Far superior viennoiserie, the locals' pick.</li>
+        <li><strong>Landrace, 59 Walcot Street</strong> — longer walk but the Instagram crowd's favourite. Get the cardamom bun.</li>
+      </ul>
+      <p class="flag-body">Walcot Street is already on the Saturday route, so Landrace is a natural stop mid-morning.</p>
     </div>
+  </section>
+
+  <!-- Run detail -->
+  <section class="spread" id="run-detail">
+    <div class="section-label">Detail</div>
+    <h2 class="section-title">The Sunday Run — <em>18 km, all tarmac.</em></h2>
+    <p class="section-intro">Out-and-back along the Bristol &amp; Bath Railway Path. Flat, traffic-free, and 6 km of it is pure countryside. Aleksei, Josh and Tristan are the runners — kick off 10:00, back by 11:50, plenty of time for a shower before Sunday roast at 14:00.</p>
+    <div class="calls">
+      <div class="call">
+        <span class="call-tag">01 · Start</span>
+        <h3 class="call-title">Down to Victoria Bridge</h3>
+        <p class="call-body">From the house, drop down through Royal Victoria Park to the Upper Bristol Road. Cross the Avon at <strong>Victoria Bridge</strong>, onto the riverside path. ~1 km warm-up.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">02 · Direction</span>
+        <h3 class="call-title">Turn left, keep running</h3>
+        <p class="call-body">Left off the bridge puts you on the Bristol &amp; Bath Railway Path heading west. Stay on it. After ~3 km the buildings thin out — <strong>6 km of countryside, no cars in sight.</strong></p>
+      </div>
+      <div class="call">
+        <span class="call-tag">03 · Turnaround</span>
+        <h3 class="call-title">9 km → Saltford</h3>
+        <p class="call-body">At the 9 km mark you're in Saltford. The <strong>Bird In Hand</strong> is right by the path — water refill, toilet, then turn around. Same route back.</p>
+      </div>
+      <div class="call">
+        <span class="call-tag">04 · Pace</span>
+        <h3 class="call-title">~6:00/km → 1h 50m</h3>
+        <p class="call-body">At a comfortable 6:00/km, 18 km takes ~1h 50m door to door. Carry water and a gel — no refreshments between the house and the Saltford turnaround.</p>
+      </div>
+    </div>
+    <p class="section-intro" style="margin-top: 2rem;"><strong>Tip:</strong> tap "Run route" above the map to overlay the path on the territory map.</p>
   </section>
 
   <!-- Skyline detail -->

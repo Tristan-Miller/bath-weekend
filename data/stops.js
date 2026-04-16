@@ -11,6 +11,8 @@
  *   lat   — latitude
  *   lng   — longitude
  *   link  — optional external URL (Directions button), or null
+ *   who   — optional array of attendee keys ('tristan' | 'aleksei' | …). Omit
+ *           for "everyone who's in Bath at that moment".
  *
  * To add a stop: push a new object and renumber `n` values if you want the
  * markers to stay sequential. Order in this array controls render order within
@@ -28,6 +30,7 @@ window.STOPS = [
     note: 'Walk to the house — ~15 min uphill through town (1.1 mi).',
     lat: 51.377733, lng: -2.356989,
     link: null,
+    who: ['tristan', 'aleksei', 'grace', 'ira'],
   },
   {
     day: 'fri', n: 2, time: '15:00',
@@ -60,16 +63,16 @@ window.STOPS = [
   {
     day: 'sat', n: 5, time: '09:57',
     name: 'Bath Spa Station',
-    sub: 'Pickup',
-    note: 'Meet arrivals.',
+    sub: 'Pickup — Emma & Josh',
+    note: 'Meet Emma and Josh off the train. 5 min walk back into town for coffee.',
     lat: 51.377733, lng: -2.356989,
     link: null,
   },
   {
     day: 'sat', n: 6, time: '10:10',
     name: "Colonna & Small's",
-    sub: 'Coffee + Bertinet pastries',
-    note: 'World-class speciality coffee — staff love guiding you through beans. Grab pastries from Bertinet Bakery 90 sec away on New Bond St Place.',
+    sub: 'Coffee — pastries nearby',
+    note: "World-class speciality coffee — staff love guiding you through beans. For pastries, Bertinet Bakery is 90 sec away (classic viennoiserie, superior). The bougie pick is Landrace on Walcot Street for a cardamom bun — longer walk but Instagrammable.",
     lat: 51.3827446, lng: -2.3644114,
     link: 'https://colonnacoffee.com/pages/colonna-smalls-bath',
   },
@@ -77,15 +80,15 @@ window.STOPS = [
     day: 'sat', n: 7, time: '10:40',
     name: '6 Western Terrace',
     sub: 'Drop bags, 15 min',
-    note: 'Walk new arrivals up to the house, drop bags, quick look around — then back into town.',
+    note: "Walk Emma and Josh up to the house, drop bags, quick look around — then back into town.",
     lat: 51.3827445, lng: -2.372941,
     link: null,
   },
   {
     day: 'sat', n: 8, time: '11:00',
     name: 'Walcot Street',
-    sub: 'Charity shops, 45 min',
-    note: "Bath's bohemian strip. Julian House (huge book section over two floors), Save The Children, plus vintage/antique shops.",
+    sub: 'Charity shops + Landrace, 45 min',
+    note: "Bath's bohemian strip. Julian House (huge book section over two floors), Save The Children, plus vintage/antique shops. Landrace Bakery is here too — grab a cardamom bun if you skipped it earlier.",
     lat: 51.385, lng: -2.3596,
     link: null,
   },
@@ -176,10 +179,11 @@ window.STOPS = [
   {
     day: 'sun', n: 19, time: '10:00',
     name: 'Runners → Saltford',
-    sub: '12–18 km out-and-back',
-    note: 'Drop to the canal / river towpath via Bath locks, head west on the Bristol & Bath Railway Path. Flat, scenic. Newbridge = 12 km turnaround; Saltford = 18 km. At ~6:00/km → 72–108 min.',
+    sub: '18 km out-and-back',
+    note: "Down to the river via Victoria Bridge, turn left, and follow the Bristol & Bath Railway Path west. Flat, all tarmac. After ~3 km you're into countryside — 6 km of not-a-car-in-sight. Run 9 km out, turn around, come back. At ~6:00/km → ~1h 50m total. Bird In Hand at Saltford for water at the turnaround.",
     lat: 51.3827445, lng: -2.372941,
     link: null,
+    who: ['tristan', 'aleksei', 'josh'],
   },
   {
     day: 'sun', n: 20, time: '10:00',
@@ -188,6 +192,7 @@ window.STOPS = [
     note: 'Rooftop pool with skyline views is the highlight. No phones. Book ahead — weekend slots sell out. Bring swimwear.',
     lat: 51.3803643, lng: -2.3615092,
     link: 'https://www.thermaebathspa.com/',
+    who: ['grace', 'ira', 'emma'],
   },
   {
     day: 'sun', n: 21, time: '14:00',
@@ -199,11 +204,11 @@ window.STOPS = [
   },
   {
     day: 'sun', n: 22, time: '16:30',
-    name: 'Arsenal option',
-    sub: 'Man City v Arsenal, Sky Sports',
-    note: "The Marlborough likely won't show it. Sky pubs in town: The Huntsman, The Bell (Walcot St), The Pig & Fiddle. Or skip and head for an earlier train.",
-    lat: 51.3838, lng: -2.359,
-    link: null,
+    name: 'Ludo Sports Bar',
+    sub: 'Arsenal v Man City — book ahead',
+    note: "Ludo is the sports-bar pick for Arsenal away at City (16:30 KO, Sky Sports). 30+ HD screens, right next to the station — so easy train dash after full time (~18:20). BOOK A TABLE. The Bell's TV is tiny — skip it.",
+    lat: 51.3783, lng: -2.3566,
+    link: 'https://www.ludobars.com/',
   },
   {
     day: 'sun', n: 23, time: '19:00',
@@ -215,6 +220,40 @@ window.STOPS = [
   },
 ];
 
+// ============================================================================
+// Attendees — the party of six
+// ============================================================================
+
+window.ATTENDEES = [
+  { key: 'tristan', name: 'Tristan', role: 'Host',    arrives: 'fri', color: '#c97060' },
+  { key: 'aleksei', name: 'Aleksei', role: 'Friday',  arrives: 'fri', color: '#c97060' },
+  { key: 'grace',   name: 'Grace',   role: 'Friday',  arrives: 'fri', color: '#c97060' },
+  { key: 'ira',     name: 'Ira',     role: 'Friday',  arrives: 'fri', color: '#c97060' },
+  { key: 'emma',    name: 'Emma',    role: 'Saturday', arrives: 'sat', color: '#7a6c45' },
+  { key: 'josh',    name: 'Josh',    role: 'Saturday', arrives: 'sat', color: '#7a6c45' },
+];
+
+// ============================================================================
+// Run route — rough polyline for the Sunday 18 km out-and-back
+// (House → Victoria Bridge → Bristol & Bath Railway Path → Saltford)
+// ============================================================================
+
+window.RUN_ROUTE = [
+  [51.38274, -2.37294], // 6 Western Terrace
+  [51.38050, -2.37200], // down to Green Park / Upper Bristol Rd
+  [51.37990, -2.37410], // Victoria Bridge over the Avon
+  [51.38090, -2.37770], // onto riverside path heading west
+  [51.38260, -2.38850], // Windsor Bridge area
+  [51.38510, -2.40550], // Newbridge
+  [51.39010, -2.42250], // Kelston / countryside
+  [51.39680, -2.43700],
+  [51.40360, -2.45000], // Saltford turnaround
+];
+
+// Arrival markers for the trip timeline
+window.TRIP_START = new Date('2026-04-17T14:44:00+01:00'); // Fri arrival
+window.TRIP_END   = new Date('2026-04-19T20:30:00+01:00'); // Sun departure window
+
 window.DAY_COLORS = {
   fri: '#c97060',
   sat: '#7a6c45',
@@ -225,4 +264,10 @@ window.DAY_NAMES = {
   fri: 'Fri',
   sat: 'Sat',
   sun: 'Sun',
+};
+
+window.DAY_DATES = {
+  fri: '2026-04-17',
+  sat: '2026-04-18',
+  sun: '2026-04-19',
 };
